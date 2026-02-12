@@ -1,0 +1,76 @@
+.noticeBoard {
+  margin: 10px;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+
+  background: #000;
+  color: #fff;
+
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+}
+
+/* Slide Image */
+.noticeBoard .current img {
+  width: 100%;
+  height: 230px; /* ✅ fixed height for nice slider look */
+  object-fit: cover;
+  display: block;
+  border-radius: 20px;
+}
+
+/* Previous & Next Buttons */
+.previous,
+.next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+
+  width: 42px;
+  height: 42px;
+
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(8px);
+  color: #fff;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transition: all 0.25s ease;
+  z-index: 10;
+}
+
+/* Button positions */
+.previous {
+  left: 14px;
+}
+
+.next {
+  right: 14px;
+}
+
+/* Hover effect */
+.previous:hover,
+.next:hover {
+  background: rgba(255, 255, 255, 0.35);
+  transform: translateY(-50%) scale(1.08);
+}
+
+/* Optional: Hide buttons until user hover slider */
+.noticeBoard .previous,
+.noticeBoard .next {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.noticeBoard:hover .previous,
+.noticeBoard:hover .next {
+  opacity: 1;
+  pointer-events: auto;
+}
+
